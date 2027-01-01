@@ -1,0 +1,35 @@
+Flue MOD 3.2.0 源码包
+======================
+
+本源码基于 Flue Next 2.4.0，包含 Flue MOD 3.2.0 的当前全部改动。
+
+开源许可证：GPL-3.0
+- LICENSE：GNU General Public License v3 全文
+- THIRD_PARTY_NOTICES.md：随项目分发的第三方组件、各自许可证和对应说明
+分发修改后的 APK 或源码时，请同时保留 LICENSE 与 THIRD_PARTY_NOTICES.md。
+Flue 不是 WatchMaker、JB 或其他表盘平台的官方产品。
+
+包含内容
+--------
+- 完整 Android Gradle 工程：app/src/main、app/src/test、Gradle wrapper、Gradle 配置
+- 表盘编辑器、表盘商店、表盘运行时、AI 辅助工具
+- docs、tools、third_party 与项目说明、许可证文件
+
+已排除
+------
+- app/build、.gradle、.kotlin 等构建缓存与产物
+- local.properties（本机 Android SDK 路径）
+- 签名密钥、keystore.properties 与本地日志
+- __pycache__、.DS_Store 等临时文件
+
+构建方法
+--------
+环境：JDK 17 或 21、Android SDK Platform 36、Build-Tools 36.0.0。
+1. 在工程根目录创建 local.properties，写入：
+   sdk.dir=/path/to/android-sdk
+2. 执行：
+   ./gradlew :app:assembleDebug --no-daemon --console=plain
+   或：
+   ./gradlew :app:assembleRelease --no-daemon --console=plain
+Release 签名可通过 keystore.properties 或 FLUE_SIGNING_* 环境变量提供，
+详见项目 README.md 与 CONTRIBUTING.md。
