@@ -100,15 +100,14 @@ class AgentUiContractTest {
     }
 
     @Test
-    fun `assistant messages use content flow and agent entry uses a sparkle`() {
+    fun `assistant messages use content flow and the agent surface identifies itself with a sparkle`() {
         val panel = source("com/flue/launcher/ui/editor/agent/WatchAgentPanel.kt")
-        val editor = source("com/example/wlauncher/WatchEditorActivity.kt")
         val icons = source("com/example/wlauncher/ui/settings/miuix/MiuixIcons.kt")
 
         assertTrue(panel.contains("AgentMessageLayout.ASSISTANT_FLOW"))
         assertTrue(panel.contains("AgentMessageLayout.USER_BUBBLE"))
         assertTrue(panel.contains("AgentMessageLayout.TOOL_STEP"))
-        assertTrue(editor.contains("FlueMiuixIcons.Sparkle"))
+        assertTrue(panel.contains("MiuixIcons.Sparkle"))
         assertTrue(icons.contains("val Sparkle: ImageVector"))
     }
 
@@ -159,15 +158,6 @@ class AgentUiContractTest {
         assertTrue(settings.contains("AgentSettingsDestination.PROVIDER_MODEL"))
         assertTrue(settings.contains("AgentSettingsDestination.PROVIDER_ADVANCED"))
         assertFalse(settings.contains("AgentSettingsDestination.PROVIDER,"))
-    }
-
-    @Test
-    fun `agent sparkle tab inherits the same tint as sibling tabs`() {
-        val editor = source("com/example/wlauncher/WatchEditorActivity.kt")
-
-        assertTrue(editor.contains("WatchEditorPanel.AGENT -> FlueMiuixIcons.Sparkle"))
-        assertTrue(editor.contains("tint = LocalContentColor.current"))
-        assertFalse(editor.contains("candidate == WatchEditorPanel.AGENT) Color(0xFF2F73D9)"))
     }
 
     @Test

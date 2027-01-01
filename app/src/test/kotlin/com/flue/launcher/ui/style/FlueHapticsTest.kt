@@ -8,7 +8,7 @@ import org.junit.Assert.assertTrue
 import org.junit.Test
 
 /**
- * 三套风格的触觉映射。
+ * 四套风格的触觉映射。
  *
  * 老师报的问题之一是「开关一点反馈都没有」——`SettingsSwitchRow` 的 49 个调用点里
  * 一次 `performHapticFeedback` 都没有。这套测试保证：每套风格开关都有反馈、
@@ -37,10 +37,12 @@ class FlueHapticsTest {
     }
 
     @Test
-    fun `hyperos uses the stronger confirm and reject pair`() {
-        // HyperOS 的开关是一记确认感更强的短促反馈，与 watchOS 的「轻确认」刻意不同。
-        assertEquals(HapticFeedbackType.Confirm, FlueHaptics.toggleOn(UiStyle.MIUIX))
-        assertEquals(HapticFeedbackType.Reject, FlueHaptics.toggleOff(UiStyle.MIUIX))
+    fun `hyperos and coloros use the stronger confirm and reject pair`() {
+        // HyperOS / ColorOS 的开关是一记确认感更强的短促反馈，与 watchOS 的「轻确认」刻意不同。
+        listOf(UiStyle.MIUIX, UiStyle.COUI).forEach { style ->
+            assertEquals(HapticFeedbackType.Confirm, FlueHaptics.toggleOn(style))
+            assertEquals(HapticFeedbackType.Reject, FlueHaptics.toggleOff(style))
+        }
         assertNotEquals(
             FlueHaptics.toggleOn(UiStyle.MIUIX),
             FlueHaptics.toggleOn(UiStyle.APPLE_WATCH),
@@ -67,11 +69,13 @@ class FlueHapticsTest {
     }
 
     @Test
-    fun `stepped sliders tick and hyperos ticks more densely`() {
-        assertEquals(
-            HapticFeedbackType.SegmentFrequentTick,
-            FlueHaptics.sliderTick(UiStyle.MIUIX, stepped = true),
-        )
+    fun `stepped sliders tick and hyperos and coloros tick more densely`() {
+        listOf(UiStyle.MIUIX, UiStyle.COUI).forEach { style ->
+            assertEquals(
+                HapticFeedbackType.SegmentFrequentTick,
+                FlueHaptics.sliderTick(style, stepped = true),
+            )
+        }
         listOf(UiStyle.MATERIAL_3, UiStyle.APPLE_WATCH).forEach { style ->
             assertEquals(
                 HapticFeedbackType.SegmentTick,
@@ -94,7 +98,7 @@ class FlueHapticsTest {
             HapticFeedbackType.GestureThresholdActivate,
             FlueHaptics.scrollEnd(UiStyle.APPLE_WATCH),
         )
-        listOf(UiStyle.MATERIAL_3, UiStyle.MIUIX).forEach { style ->
+        listOf(UiStyle.MATERIAL_3, UiStyle.MIUIX, UiStyle.COUI).forEach { style ->
             assertEquals(HapticFeedbackType.GestureEnd, FlueHaptics.scrollEnd(style))
         }
     }
@@ -102,7 +106,7 @@ class FlueHapticsTest {
     @Test
     fun `no style is left without a mapping`() {
         // 新增风格档时这条会先红 —— 提醒把三处映射都补上，而不是静默落到某个默认值。
-        assertEquals(3, styles.size)
+        assertEquals(4, styles.size)
         styles.forEach { style ->
             assertTrue(FlueHaptics.toggleOn(style) != FlueHaptics.toggleOff(style))
             FlueHaptics.sliderTick(style, stepped = true)
